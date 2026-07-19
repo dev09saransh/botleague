@@ -6,6 +6,12 @@ import {
   Check, Award
 } from 'lucide-react';
 import heroImg from './assets/hero.png';
+import disc1 from './assets/discipline_1.png';
+import disc2 from './assets/discipline_2.png';
+import disc3 from './assets/discipline_3.png';
+import disc4 from './assets/discipline_4.png';
+import disc5 from './assets/discipline_5.png';
+import disc6 from './assets/discipline_6.png';
 
 /* Hook: scroll-triggered animations via IntersectionObserver */
 function useScrollAnimation() {
@@ -754,18 +760,19 @@ export default function App() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 stagger-children">
           
           {[
-            { id: 1, title: 'Robo Race', desc: 'Custom RC race cars navigating obstacle courses, ramps, and sand bridges in a race against the clock.', highlighted: true },
-            { id: 2, title: 'Line Follower', desc: 'Autonomous high-speed robots scanning and tracking micro line matrices and grid paths with speed and precision.' },
-            { id: 3, title: 'RC Racing', desc: 'Professional level radio-controlled high-octane racing on technical tracks featuring drift zones and tight turns.' },
-            { id: 4, title: 'FPV Drone Racing & Aeromodelling', desc: 'Pilots fly custom quadcopters at speeds over 80km/h through 3D ring gates using first-person view goggles.' },
-            { id: 5, title: 'Robo Hockey', desc: 'Two-on-two teams clash on a miniaturized ice/poly rink aiming to score goals with tactical defensive maneuvers.' },
-            { id: 6, title: 'Robo War', desc: 'Heavyweight metal robots collision. Armed with spinners, axes, and flippers inside a fully-contained bulletproof arena.' }
+            { id: 1, title: 'Robo Race', desc: 'Custom RC race cars navigating obstacle courses, ramps, and sand bridges in a race against the clock.', highlighted: true, img: disc1 },
+            { id: 2, title: 'Line Follower', desc: 'Autonomous high-speed robots scanning and tracking micro line matrices and grid paths with speed and precision.', img: disc2 },
+            { id: 3, title: 'RC Racing', desc: 'Professional level radio-controlled high-octane racing on technical tracks featuring drift zones and tight turns.', img: disc3 },
+            { id: 4, title: 'FPV Drone Racing & Aeromodelling', desc: 'Pilots fly custom quadcopters at speeds over 80km/h through 3D ring gates using first-person view goggles.', img: disc4 },
+            { id: 5, title: 'Robo Hockey', desc: 'Two-on-two teams clash on a miniaturized ice/poly rink aiming to score goals with tactical defensive maneuvers.', img: disc5 },
+            { id: 6, title: 'Robo War', desc: 'Heavyweight metal robots collision. Armed with spinners, axes, and flippers inside a fully-contained bulletproof arena.', img: disc6 }
           ].map(sport => (
             <div 
               key={sport.id}
               className={`bg-zinc-900/80 backdrop-blur-md border rounded-2xl p-6 relative overflow-hidden group hover:-translate-y-1 transition duration-300 ${
                 sport.highlighted ? 'border-yellow-500/60 shadow-[0_0_20px_rgba(234,179,8,0.05)]' : 'border-zinc-800 hover:border-zinc-700'
               }`}
+              style={{ backgroundImage: `linear-gradient(rgba(24, 24, 27, 0.85), rgba(9, 9, 11, 0.95)), url(${sport.img})`, backgroundSize: 'cover', backgroundPosition: 'center' }}
             >
               <div className="flex justify-between items-start mb-4">
                 <span className="text-[10px] font-mono text-zinc-500 font-bold uppercase">DISCIPLINE #0{sport.id}</span>
